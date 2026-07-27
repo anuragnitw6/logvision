@@ -1,0 +1,68 @@
+@if (!hasData()) {
+  <app-empty-state message="Upload a log file to generate a report." />
+} @else {
+  <div class="reports">
+    <header class="reports__header">
+      <div>
+        <h1>Report Summary</h1>
+        <p class="reports__subtitle">
+          {{ uploadResult()!.fileName }} &middot; {{ uploadResult()!.detectedFormat }} &middot;
+          {{ uploadResult()!.totalLines.toLocaleString() }} lines parsed
+          @if (uploadResult()!.errors.length > 0) {
+            &middot; {{ uploadResult()!.errors.length }} lines skipped
+          }
+        </p>
+      </div>
+      <div class="reports__actions">
+        <ui-button variant="outline" (click)="downloadCsv()">Download CSV</ui-button>
+        <ui-button (click)="downloadPdf()">Download PDF</ui-button>
+      </div>
+    </header>
+
+    <section class="summary-grid">
+      <div class="summary-item">
+        <span class="summary-item__label">Total Requests</span>
+        <span class="summary-item__value">{{ statistics()!.totalRequests.toLocaleString() }}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-item__label">Unique Visitors</span>
+        <span class="summary-item__value">{{ statistics()!.uniqueVisitors.toLocaleString() }}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-item__label">404 Errors</span>
+        <span class="summary-item__value">{{ statistics()!.notFoundCount.toLocaleString() }}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-item__label">500 Errors</span>
+        <span class="summary-item__value">{{ statistics()!.serverErrorCount.toLocaleString() }}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-item__label">Bandwidth</span>
+        <span class="summary-item__value">{{ formatBytes(statistics()!.totalBandwidthBytes) }}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-item__label">Avg Response Size</span>
+        <span class="summary-item__value">{{ formatBytes(statistics()!.averageResponseSizeBytes) }}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-item__label">Peak Hour</span>
+        <span class="summary-item__value">{{ statistics()!.peakHour }}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-item__label">Most Visited URL</span>
+        <span class="summary-item__value summary-item__value--truncate" [title]="statistics()!.mostVisitedUrl">
+          {{ statistics()!.mostVisitedUrl }}
+        </span>
+      </div>
+    </section>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <app-traffic-chart [points]="trafficByHour()" title="Traffic by Hour" />
+      </div>
+      <div class="chart-card">
+        <app-status-chart [statusCounts]="statusCounts()" />
+      </div>
+    </div>
+  </div>
+}

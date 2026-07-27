@@ -1,0 +1,8 @@
+<button
+  class="ui-button"
+  [class]="'ui-button--' + variant() + ' ui-button--' + size()"
+  [type]="type()"
+  [disabled]="disabled()"
+>
+  <ng-content></ng-content>
+</button>

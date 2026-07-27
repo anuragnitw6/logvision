@@ -1,0 +1,50 @@
+@use '../../../../assets/styles/tokens' as tokens;
+
+.toolbar {
+  background: tokens.$lv-surface;
+  border-bottom: 1px solid tokens.$lv-border;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 tokens.$lv-space-lg;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: tokens.$lv-space-xs;
+  text-decoration: none;
+  color: tokens.$lv-text-primary;
+
+  &__icon {
+    color: tokens.$lv-primary;
+  }
+
+  &__name {
+    font-weight: 700;
+    font-size: 18px;
+  }
+}
+
+.nav {
+  display: flex;
+  gap: tokens.$lv-space-lg;
+
+  &__link {
+    color: tokens.$lv-text-secondary;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+
+    &:hover {
+      color: tokens.$lv-text-primary;
+    }
+
+    &--active {
+      color: tokens.$lv-primary;
+      border-bottom-color: tokens.$lv-primary;
+    }
+  }
+}

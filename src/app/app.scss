@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-content {
+  flex: 1;
+  min-width: 0;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.top-loading-bar {
+  position: fixed;
+  top: 0;
+  left: 240px;
+  right: 0;
+  height: 3px;
+  background: #2563eb;
+  z-index: 1000;
+  animation: lv-loading-bar 1s ease-in-out infinite;
+}
+
+@keyframes lv-loading-bar {
+  0% { opacity: 0.3; transform: scaleX(0.3); transform-origin: left; }
+  50% { opacity: 1; transform: scaleX(1); transform-origin: left; }
+  100% { opacity: 0.3; transform: scaleX(0.3); transform-origin: right; }
+}

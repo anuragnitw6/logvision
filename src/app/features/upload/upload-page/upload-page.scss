@@ -1,0 +1,242 @@
+@use '../../../../assets/styles/tokens' as tokens;
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: tokens.$lv-space-xl tokens.$lv-space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.hero {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: tokens.$lv-space-md;
+
+  &__title {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: tokens.$lv-text-primary;
+    margin: 0;
+  }
+
+  &__subtitle {
+    max-width: 560px;
+    color: tokens.$lv-text-secondary;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+.upload-section {
+  display: flex;
+  justify-content: center;
+}
+
+.upload-card {
+  width: 100%;
+  max-width: 560px;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: tokens.$lv-space-sm;
+  padding: tokens.$lv-space-xl tokens.$lv-space-md;
+  border: 2px dashed tokens.$lv-border;
+  border-radius: tokens.$lv-radius-md;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  &--active {
+    border-color: tokens.$lv-primary;
+    background: color-mix(in srgb, tokens.$lv-primary 6%, white);
+  }
+
+  &__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: color-mix(in srgb, tokens.$lv-primary 12%, white);
+    color: tokens.$lv-primary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  &__title {
+    font-weight: 600;
+    color: tokens.$lv-text-primary;
+    margin: 0;
+  }
+
+  &__subtitle {
+    color: tokens.$lv-text-secondary;
+    font-size: 13px;
+    margin: 0;
+  }
+
+  &__formats {
+    margin-top: tokens.$lv-space-md;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: tokens.$lv-space-xs;
+
+    &-label {
+      font-size: 12px;
+      color: tokens.$lv-text-secondary;
+      margin-right: 4px;
+    }
+  }
+}
+
+.staged {
+  display: flex;
+  align-items: center;
+  gap: tokens.$lv-space-sm;
+  padding: tokens.$lv-space-sm;
+  border: 1px solid tokens.$lv-border;
+  border-radius: tokens.$lv-radius-sm;
+
+  &__icon {
+    font-size: 22px;
+  }
+
+  &__details {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__filename {
+    font-weight: 600;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__meta {
+    margin: 0;
+    font-size: 13px;
+    color: tokens.$lv-text-secondary;
+  }
+}
+
+.analyze-button {
+  display: block;
+  width: 100%;
+  margin-top: tokens.$lv-space-md;
+}
+
+.error-message {
+  margin-top: tokens.$lv-space-sm;
+  color: tokens.$lv-error;
+  font-size: 13px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: tokens.$lv-text-primary;
+  margin: 0 0 tokens.$lv-space-lg;
+}
+
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: tokens.$lv-space-md;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.feature-card {
+  text-align: left;
+
+  h3 {
+    margin: 0 0 tokens.$lv-space-xs;
+    font-size: 16px;
+    color: tokens.$lv-text-primary;
+  }
+
+  p {
+    margin: 0;
+    color: tokens.$lv-text-secondary;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+.footer {
+  text-align: center;
+  padding-top: tokens.$lv-space-lg;
+  border-top: 1px solid tokens.$lv-border;
+
+  p {
+    margin: 0;
+    color: tokens.$lv-text-secondary;
+    font-size: 13px;
+  }
+}
+.progress-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: tokens.$lv-space-sm;
+  margin-top: tokens.$lv-space-md;
+  padding: tokens.$lv-space-md;
+
+  &__spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid tokens.$lv-border;
+    border-top-color: tokens.$lv-primary;
+    border-radius: 50%;
+    animation: lv-spin 0.7s linear infinite;
+  }
+
+  &__message {
+    margin: 0;
+    font-size: 13px;
+    color: tokens.$lv-text-secondary;
+  }
+
+  &__bar {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: tokens.$lv-surface-muted;
+    overflow: hidden;
+  }
+
+  &__bar-fill {
+    height: 100%;
+    width: 40%;
+    border-radius: 999px;
+    background: tokens.$lv-primary;
+    animation: lv-indeterminate 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes lv-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes lv-indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}

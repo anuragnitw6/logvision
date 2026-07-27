@@ -1,0 +1,9 @@
+<div class="app-shell">
+  <app-sidenav></app-sidenav>
+  <main class="app-content">
+    @if (isNavigating()) {
+      <div class="top-loading-bar"></div>
+    }
+    <router-outlet></router-outlet>
+  </main>
+</div>

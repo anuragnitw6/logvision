@@ -1,0 +1,99 @@
+<div class="page">
+  <section class="hero">
+    <ui-badge variant="secondary">Client-side Log Analytics</ui-badge>
+    <h1 class="hero__title">Upload Any Log.<br />Understand Everything.</h1>
+    <p class="hero__subtitle">
+      Drop a server access log, CSV, or Excel file below and get instant statistics, charts,
+      and exportable reports — parsed entirely in your browser, off the main thread.
+    </p>
+  </section>
+
+  <section class="upload-section">
+    <ui-card class="upload-card">
+      @if (!stagedFile()) {
+        <div
+          class="dropzone"
+          [class.dropzone--active]="isDragging()"
+          (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave()"
+          (drop)="onDrop($event)"
+        >
+          <div class="dropzone__icon">↑</div>
+          <p class="dropzone__title">Drag & drop your file here</p>
+          <p class="dropzone__subtitle">or</p>
+
+          <input
+            #fileInput
+            type="file"
+            hidden
+            accept=".log,.txt,.csv,.xlsx,.xls"
+            (change)="onBrowseSelected($event)"
+          />
+          <ui-button (click)="fileInput.click()">Browse File</ui-button>
+
+          <div class="dropzone__formats">
+            <span class="dropzone__formats-label">Supported:</span>
+            @for (format of supportedFormats; track format) {
+              <ui-badge variant="outline">{{ format }}</ui-badge>
+            }
+          </div>
+        </div>
+      } @else {
+        <div class="staged">
+          <div class="staged__icon">📄</div>
+          <div class="staged__details">
+            <p class="staged__filename">{{ stagedFile()!.file.name }}</p>
+            <p class="staged__meta">{{ stagedFile()!.displaySize }}</p>
+          </div>
+          <ui-button variant="ghost" size="icon" [disabled]="isAnalyzing()" (click)="clearStagedFile()">
+            ✕
+          </ui-button>
+        </div>
+
+        @if (isAnalyzing()) {
+          <div class="progress-overlay">
+            <div class="progress-overlay__spinner"></div>
+            <p class="progress-overlay__message">{{ progressMessage() || 'Analyzing...' }}</p>
+            <div class="progress-overlay__bar">
+              <div class="progress-overlay__bar-fill"></div>
+            </div>
+          </div>
+        } @else {
+          <ui-button size="lg" class="analyze-button" (click)="analyze()">
+            Analyze
+          </ui-button>
+        }
+      }
+
+      @if (errorMessage()) {
+        <p class="error-message">{{ errorMessage() }}</p>
+      }
+    </ui-card>
+  </section>
+
+  <section class="features">
+    <h2 class="section-title">Everything you need, nothing you don't</h2>
+    <div class="features__grid">
+      <ui-card class="feature-card">
+        <h3>Runs Off the Main Thread</h3>
+        <p>Parsing and analytics execute in a Web Worker, so the tab never freezes — even at millions of rows.</p>
+      </ui-card>
+      <ui-card class="feature-card">
+        <h3>Log, CSV, or Excel</h3>
+        <p>Upload raw Apache access logs, structured CSVs, or .xlsx workbooks — same analysis pipeline for all three.</p>
+      </ui-card>
+      <ui-card class="feature-card">
+        <h3>Private by Design</h3>
+        <p>No backend, no database, no accounts. Your data never leaves your machine.</p>
+      </ui-card>
+      <ui-card class="feature-card">
+        <h3>Export Anywhere</h3>
+        <p>Download filtered results as CSV or a polished PDF summary report.</p>
+      </ui-card>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>LogVision &middot; Runs 100% in your browser &middot; No data leaves your device</p>
+  </footer>
+</div>

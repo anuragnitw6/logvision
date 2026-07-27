@@ -1,0 +1,45 @@
+@use '@angular/material' as mat;
+@use './assets/styles/tokens' as tokens;
+
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+
+  // Override Material's generated M3 palette with LogVision's exact brand
+  // colors. mat.theme() only outputs CSS custom properties, so re-declaring
+  // them here is the supported way to brand the theme without hand-rolling
+  // every Material component's styles.
+  --mat-sys-primary: var(--lv-primary);
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #dbeafe;
+  --mat-sys-on-primary-container: var(--lv-primary-dark);
+
+  --mat-sys-tertiary: var(--lv-accent);
+  --mat-sys-on-tertiary: #ffffff;
+  --mat-sys-tertiary-container: #ccfbf1;
+  --mat-sys-on-tertiary-container: var(--lv-accent-dark);
+
+  --mat-sys-surface: var(--lv-surface);
+  --mat-sys-on-surface: var(--lv-text-primary);
+  --mat-sys-on-surface-variant: var(--lv-text-secondary);
+  --mat-sys-outline: var(--lv-border);
+}
+
+body {
+  color-scheme: light;
+  background-color: var(--lv-surface-muted);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+}
+
+html, body { height: 100%; }
+body { font-family: Inter, 'Helvetica Neue', sans-serif; }
+
+* { box-sizing: border-box; }

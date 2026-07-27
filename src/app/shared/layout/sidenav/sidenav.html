@@ -1,0 +1,34 @@
+<aside class="sidenav">
+  <div class="sidenav__brand">
+    <mat-icon class="sidenav__brand-icon">insights</mat-icon>
+    <span class="sidenav__brand-name">LogVision</span>
+  </div>
+
+  <nav class="sidenav__nav">
+    @for (item of navItems; track item.path) {
+      <a
+        [routerLink]="item.path"
+        routerLinkActive="sidenav__link--active"
+        [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+        class="sidenav__link"
+      >
+        <mat-icon class="sidenav__link-icon">{{ item.icon }}</mat-icon>
+        <span>{{ item.label }}</span>
+      </a>
+    }
+  </nav>
+
+  <div class="sidenav__footer">
+    @if (hasData()) {
+      <div class="sidenav__file-info">
+        <mat-icon class="sidenav__file-icon">description</mat-icon>
+        <span class="sidenav__file-name" [title]="uploadResult()!.fileName">
+          {{ uploadResult()!.fileName }}
+        </span>
+      </div>
+      <ui-badge variant="success">Loaded</ui-badge>
+    } @else {
+      <ui-badge variant="secondary">No file loaded</ui-badge>
+    }
+  </div>
+</aside>

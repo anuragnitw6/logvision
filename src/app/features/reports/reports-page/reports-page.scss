@@ -1,0 +1,93 @@
+@use '../../../../assets/styles/tokens' as tokens;
+
+.reports {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: tokens.$lv-space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$lv-space-lg;
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: tokens.$lv-space-md;
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 26px;
+      font-weight: 700;
+      color: tokens.$lv-text-primary;
+    }
+  }
+
+  &__subtitle {
+    margin: 0;
+    color: tokens.$lv-text-secondary;
+    font-size: 14px;
+  }
+
+  &__actions {
+    display: flex;
+    gap: tokens.$lv-space-sm;
+  }
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: tokens.$lv-space-md;
+  background: tokens.$lv-surface;
+  border: 1px solid tokens.$lv-border;
+  border-radius: tokens.$lv-radius-md;
+  padding: tokens.$lv-space-md;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  &__label {
+    font-size: 12px;
+    color: tokens.$lv-text-secondary;
+  }
+
+  &__value {
+    font-size: 18px;
+    font-weight: 700;
+    color: tokens.$lv-text-primary;
+
+    &--truncate {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: tokens.$lv-space-md;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-card {
+  background: tokens.$lv-surface;
+  border: 1px solid tokens.$lv-border;
+  border-radius: tokens.$lv-radius-md;
+  padding: tokens.$lv-space-md;
+}

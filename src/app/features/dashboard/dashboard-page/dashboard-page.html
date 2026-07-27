@@ -1,0 +1,28 @@
+@if (!hasData()) {
+  <app-empty-state message="Upload a log file to see your dashboard." />
+} @else {
+  <div class="dashboard">
+    <header class="dashboard__header">
+      <h1>Dashboard</h1>
+      <p class="dashboard__subtitle">
+        {{ uploadResult()!.fileName }} &middot; {{ uploadResult()!.detectedFormat }} &middot;
+        {{ uploadResult()!.totalLines.toLocaleString() }} lines
+      </p>
+    </header>
+
+    <div class="stat-grid">
+      @for (card of statCards(); track card.label) {
+        <app-stat-card [label]="card.label" [value]="card.value" [icon]="card.icon" [tone]="card.tone" />
+      }
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <app-traffic-chart [points]="trafficByHour()" title="Traffic by Hour" />
+      </div>
+      <div class="chart-card">
+        <app-status-chart [statusCounts]="statusCounts()" />
+      </div>
+    </div>
+  </div>
+}

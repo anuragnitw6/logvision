@@ -1,0 +1,42 @@
+@if (!hasData()) {
+  <app-empty-state message="Upload a log file to browse individual log entries." />
+} @else {
+  <div class="logs">
+    <header class="logs__header">
+      <div>
+        <h1>Logs</h1>
+        @if (isCapped()) {
+          <p class="logs__subtitle">
+            Showing first {{ displayedEntries().length.toLocaleString() }} of
+            {{ totalCount().toLocaleString() }} entries — use search/filters below to narrow
+            this view, or download the full dataset as CSV.
+          </p>
+        } @else {
+          <p class="logs__subtitle">
+            {{ totalCount().toLocaleString() }} entries &middot; search, filter, sort, and export below
+          </p>
+        }
+      </div>
+      @if (isCapped()) {
+        <ui-button variant="outline" (click)="downloadFullCsv()">
+          Download Full CSV ({{ totalCount().toLocaleString() }} rows)
+        </ui-button>
+      }
+    </header>
+
+    <ui-card class="top-urls-card">
+      <h2 class="top-urls-card__title">Top 20 Visited URLs</h2>
+      <ol class="top-urls-list">
+        @for (url of topUrls(); track url.url; let rank = $index) {
+          <li class="top-urls-list__item">
+            <span class="top-urls-list__rank">{{ rank + 1 }}</span>
+            <span class="top-urls-list__url" [title]="url.url">{{ url.url }}</span>
+            <span class="top-urls-list__count">{{ url.requestCount.toLocaleString() }} hits</span>
+          </li>
+        }
+      </ol>
+    </ui-card>
+
+    <app-log-table [entries]="displayedEntries()" />
+  </div>
+}

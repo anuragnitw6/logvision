@@ -1,0 +1,14 @@
+@use '../../../../assets/styles/tokens' as tokens;
+
+:host {
+  display: block;
+}
+
+.ui-card {
+  height: 100%;
+  padding: tokens.$lv-space-lg;
+  background: tokens.$lv-surface;
+  border: 1px solid tokens.$lv-border;
+  border-radius: tokens.$lv-radius-lg;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}

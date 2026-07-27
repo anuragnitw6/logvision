@@ -1,0 +1,41 @@
+@if (!hasData()) {
+  <app-empty-state message="Upload a log file to see detailed analytics." />
+} @else {
+  <div class="analytics">
+    <header class="analytics__header">
+      <h1>Analytics</h1>
+      <p class="analytics__subtitle">Deep dive into traffic patterns, status codes, and top consumers.</p>
+    </header>
+
+    <div class="chart-grid chart-grid--two">
+      <div class="chart-card">
+        <app-traffic-chart [points]="trafficByHour()" title="Traffic by Hour" />
+      </div>
+      <div class="chart-card">
+        <app-traffic-chart [points]="trafficByDay()" title="Traffic by Day" />
+      </div>
+    </div>
+
+    <div class="chart-grid chart-grid--three">
+      <div class="chart-card">
+        <app-status-chart [statusCounts]="statusCounts()" />
+      </div>
+      <div class="chart-card">
+        <app-method-chart [methodCounts]="methodCounts()" />
+      </div>
+      <div class="chart-card">
+        <p class="chart-card__title">Response Size Distribution</p>
+        <div #responseSizeChartEl class="inline-chart"></div>
+      </div>
+    </div>
+
+    <div class="chart-grid chart-grid--two">
+      <div class="chart-card">
+        <app-url-chart [topUrls]="topUrls()" />
+      </div>
+      <div class="chart-card">
+        <app-ip-chart [topIps]="topIps()" />
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,85 @@
+@use '../../../../assets/styles/tokens' as tokens;
+
+:host {
+  display: inline-flex;
+}
+
+.ui-button {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: tokens.$lv-radius-sm;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  white-space: nowrap;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--default {
+    background: tokens.$lv-text-primary;
+    color: white;
+    &:hover:not(:disabled) { background: #1e293b; }
+  }
+
+  &--outline {
+    background: transparent;
+    border-color: tokens.$lv-border;
+    color: tokens.$lv-text-primary;
+    &:hover:not(:disabled) { background: tokens.$lv-surface-muted; }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: tokens.$lv-text-primary;
+    &:hover:not(:disabled) { background: tokens.$lv-surface-muted; }
+  }
+
+  &--destructive {
+    background: tokens.$lv-error;
+    color: white;
+    &:hover:not(:disabled) { background: #b91c1c; }
+  }
+
+  &--default.ui-button--sm,
+  &--outline.ui-button--sm,
+  &--ghost.ui-button--sm,
+  &--destructive.ui-button--sm {
+    height: 32px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  &--default.ui-button--default,
+  &--outline.ui-button--default,
+  &--ghost.ui-button--default,
+  &--destructive.ui-button--default {
+    height: 38px;
+    padding: 0 16px;
+  }
+
+  &--default.ui-button--lg,
+  &--outline.ui-button--lg,
+  &--ghost.ui-button--lg,
+  &--destructive.ui-button--lg {
+    height: 44px;
+    padding: 0 24px;
+    font-size: 15px;
+  }
+
+  &--default.ui-button--icon,
+  &--outline.ui-button--icon,
+  &--ghost.ui-button--icon,
+  &--destructive.ui-button--icon {
+    height: 36px;
+    width: 36px;
+    padding: 0;
+  }
+}

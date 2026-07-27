@@ -1,0 +1,86 @@
+@use '../../../../assets/styles/tokens' as tokens;
+
+.logs {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: tokens.$lv-space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$lv-space-md;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: tokens.$lv-space-md;
+    flex-wrap: wrap;
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 26px;
+      font-weight: 700;
+      color: tokens.$lv-text-primary;
+    }
+  }
+
+  &__subtitle {
+    margin: 0;
+    color: tokens.$lv-text-secondary;
+    font-size: 14px;
+    max-width: 560px;
+  }
+}
+
+.top-urls-card {
+  &__title {
+    margin: 0 0 tokens.$lv-space-sm;
+    font-size: 16px;
+    font-weight: 600;
+    color: tokens.$lv-text-primary;
+  }
+}
+
+.top-urls-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: tokens.$lv-space-sm;
+    padding: 8px 4px;
+    border-bottom: 1px solid tokens.$lv-border;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__rank {
+    flex: 0 0 24px;
+    font-size: 12px;
+    font-weight: 700;
+    color: tokens.$lv-text-secondary;
+  }
+
+  &__url {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    color: tokens.$lv-text-primary;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__count {
+    flex: 0 0 auto;
+    font-size: 13px;
+    color: tokens.$lv-text-secondary;
+    font-variant-numeric: tabular-nums;
+  }
+}

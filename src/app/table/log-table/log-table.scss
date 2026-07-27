@@ -1,0 +1,73 @@
+@use '../../../assets/styles/tokens' as tokens;
+
+.table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: tokens.$lv-space-sm;
+  margin-bottom: tokens.$lv-space-sm;
+}
+
+.search-field {
+  flex: 1;
+  min-width: 220px;
+}
+
+.filter-field {
+  width: 160px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid tokens.$lv-border;
+  border-radius: tokens.$lv-radius-md;
+  background: tokens.$lv-surface;
+}
+
+table {
+  width: 100%;
+}
+
+.url-cell {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.no-data-cell {
+  text-align: center;
+  padding: tokens.$lv-space-lg;
+  color: tokens.$lv-text-secondary;
+}
+
+.method-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: color-mix(in srgb, tokens.$lv-primary 10%, white);
+  color: tokens.$lv-primary-dark;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+
+  &[data-status-class='success'] {
+    background: color-mix(in srgb, tokens.$lv-success 12%, white);
+    color: tokens.$lv-success;
+  }
+  &[data-status-class='warning'] {
+    background: color-mix(in srgb, tokens.$lv-warning 14%, white);
+    color: tokens.$lv-warning;
+  }
+  &[data-status-class='error'] {
+    background: color-mix(in srgb, tokens.$lv-error 12%, white);
+    color: tokens.$lv-error;
+  }
+}

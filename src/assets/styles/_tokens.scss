@@ -1,0 +1,59 @@
+// ============================================================
+// LogVision Design Tokens
+// Single source of truth for brand colors, spacing, and radius.
+// Imported by styles.scss (root) and available to every component
+// via CSS custom properties — never hardcode these hex values
+// again anywhere else in the codebase.
+// ============================================================
+
+$lv-primary: #2563eb;
+$lv-primary-dark: #1d4ed8;
+$lv-accent: #14b8a6;
+$lv-accent-dark: #0f9c8c;
+
+$lv-success: #16a34a;
+$lv-warning: #f59e0b;
+$lv-error: #dc2626;
+
+$lv-surface: #ffffff;
+$lv-surface-muted: #f8fafc;
+$lv-border: #e2e8f0;
+$lv-text-primary: #0f172a;
+$lv-text-secondary: #64748b;
+
+$lv-radius-sm: 8px;
+$lv-radius-md: 12px;
+$lv-radius-lg: 16px;
+
+$lv-space-xs: 4px;
+$lv-space-sm: 8px;
+$lv-space-md: 16px;
+$lv-space-lg: 24px;
+$lv-space-xl: 40px;
+
+:root {
+  --lv-primary: #{$lv-primary};
+  --lv-primary-dark: #{$lv-primary-dark};
+  --lv-accent: #{$lv-accent};
+  --lv-accent-dark: #{$lv-accent-dark};
+
+  --lv-success: #{$lv-success};
+  --lv-warning: #{$lv-warning};
+  --lv-error: #{$lv-error};
+
+  --lv-surface: #{$lv-surface};
+  --lv-surface-muted: #{$lv-surface-muted};
+  --lv-border: #{$lv-border};
+  --lv-text-primary: #{$lv-text-primary};
+  --lv-text-secondary: #{$lv-text-secondary};
+
+  --lv-radius-sm: #{$lv-radius-sm};
+  --lv-radius-md: #{$lv-radius-md};
+  --lv-radius-lg: #{$lv-radius-lg};
+
+  --lv-space-xs: #{$lv-space-xs};
+  --lv-space-sm: #{$lv-space-sm};
+  --lv-space-md: #{$lv-space-md};
+  --lv-space-lg: #{$lv-space-lg};
+  --lv-space-xl: #{$lv-space-xl};
+}
